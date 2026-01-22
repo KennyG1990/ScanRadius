@@ -1,0 +1,52 @@
+name: "X4 Foundations Mod Rules"
+
+# Pattern configuration
+patterns:
+  bare_except:
+    enabled: true
+    severity: 7
+    exceptions:
+      # X4 UI callback patterns
+      - pattern: "xpcall.*function.*end"
+        reason: "X4 UI API requirement for callbacks"
+      # X4 MD script patterns
+      - file_pattern: "**/md/**/*.xml"
+        reason: "MD scripts use different error handling"
+      # Test files
+      - file_pattern: "**/test_*.py"
+        reason: "Test files can use bare except for testing error paths"
+
+  hardcoded_secret:
+    enabled: true
+    severity: 10
+    exceptions:
+      # Test credentials are OK
+      - pattern: 'game_client_id\s*=\s*"test-'
+        reason: "Test API keys are acceptable"
+      - file_pattern: "**/test_*.py"
+        reason: "Test files can have hardcoded test credentials"
+
+  debug_print:
+    enabled: true
+    severity: 3
+    exceptions:
+      # Debug scripts are OK
+      - file_pattern: "**/debug_*.py"
+        reason: "Debug scripts are meant for debugging"
+
+  silent_except:
+    enabled: true
+    severity: 6
+    # No exceptions - always flag
+
+  todo_comment:
+    enabled: false  # Disable for now
+    severity: 2
+
+# Paths to completely ignore
+ignore_paths:
+  - "**/node_modules/**"
+  - "**/.venv/**"
+  - "**/venv/**"
+  - "**/__pycache__/**"
+  - "**/.git/**"
