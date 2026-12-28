@@ -33,7 +33,7 @@ if __name__ == "__main__":
     return workspace
 
 def run_test(workspace):
-    blastradius_py = Path("C:/Users/Moshi/Dev/AI SANDBOX/R&D/devgov/blastradius/blastradius.py")
+    blastradius_py = Path(__file__).resolve().with_name("blastradius.py")
     
     # Test 1: Specify a line inside 'important_function'
     print("\nTest 1: Auto-detecting 'important_function' from line 3...")
